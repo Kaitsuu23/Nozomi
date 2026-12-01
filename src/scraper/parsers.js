@@ -525,6 +525,12 @@ function parseVideoDetail(html) {
     });
   }
 
+  // Shuffle to match the site's randomized carousel behavior
+  for (let i = related.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [related[i], related[j]] = [related[j], related[i]];
+  }
+
   return {
     title,
     series: seriesTitle,
