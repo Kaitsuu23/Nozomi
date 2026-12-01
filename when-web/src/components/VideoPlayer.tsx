@@ -24,6 +24,7 @@ interface Props {
   sources: PlayerSource[];
   poster?: string | null;
   title?: string;
+  seekStep?: number;
 }
 
 function proxyUrl(src: string): string {
@@ -130,7 +131,7 @@ function QualityMenuItems({
   );
 }
 
-export default function VideoPlayer({ sources, poster, title }: Props) {
+export default function VideoPlayer({ sources, poster, title, seekStep = 5 }: Props) {
   const sourcesKey = sources.map((s) => s.src).join('|');
   const needsProbe = sources.length > 1;
 
@@ -302,6 +303,7 @@ export default function VideoPlayer({ sources, poster, title }: Props) {
         </MediaProvider>
         <DefaultVideoLayout
           icons={defaultLayoutIcons}
+          seekStep={seekStep}
           slots={{
             settingsMenuItemsEnd: (
               <QualityMenuItems
