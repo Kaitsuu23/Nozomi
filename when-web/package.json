@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/hls.js": "^0.13.3",
     "@vidstack/react": "^1.15.7",
     "clsx": "^2.1.1",
