@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #F6F4EF;
+  --bg-elevated: #EFECE5;
+  --bg-card: #FFFFFF;
+  --bg-hover: #E7E3DA;
+  --bg-header: rgba(246, 244, 239, 0.9);
+  --border-subtle: #DDD8CE;
+  --border-strong: #C8C2B6;
+  --ink-primary: #15161B;
+  --ink-secondary: #4D4A44;
+  --ink-muted: #68645D;
+  --accent-fill: #C22D25;
+  --accent-fill-hover: #AD251E;
+  --accent-ink: #B5261F;
+  --accent-tint: rgba(194, 45, 37, 0.11);
+  --rating-ink: #A16207;
+  --unc-bg: #DCFCE7;
+  --unc-ink: #166534;
+  --unc-border: #86EFAC;
+  --cen-bg: #FEE2E2;
+  --cen-ink: #991B1B;
+  --cen-border: #FCA5A5;
+  --scrollbar-thumb: #C5C0B4;
+  --scrollbar-thumb-hover: #9E988B;
+}
+
+.dark {
+  --bg-canvas: #0F1014;
+  --bg-elevated: #14161D;
+  --bg-card: #1A1C23;
+  --bg-hover: #232631;
+  --bg-header: rgba(15, 16, 20, 0.88);
+  --border-subtle: #262934;
+  --border-strong: #373C4B;
+  --ink-primary: #F4F0E8;
+  --ink-secondary: #B5B0A6;
+  --ink-muted: #8E8A81;
+  --accent-fill: #C93029;
+  --accent-fill-hover: #DC3B33;
+  --accent-ink: #F25C54;
+  --accent-tint: rgba(224, 62, 54, 0.14);
+  --rating-ink: #F5B041;
+  --unc-bg: #11291D;
+  --unc-ink: #4ADE80;
+  --unc-border: #1F4E35;
+  --cen-bg: #2C1519;
+  --cen-ink: #FCA5A5;
+  --cen-border: #5B232B;
+  --scrollbar-thumb: #2D313E;
+  --scrollbar-thumb-hover: #42485B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Browser surface theming */
+@layer base {
+  ::selection {
+    background-color: var(--accent-fill);
+    color: #FFFFFF;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--accent-ink);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.html
+debug_*.js
+
+# Kiro IDE internal
+.agents/
+.impeccable/
+skills-lock.json
+DESIGN.md
+PRODUCT.md
+when-web/tsconfig.tsbuildinfo
