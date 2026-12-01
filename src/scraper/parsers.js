@@ -504,17 +504,26 @@ function parseVideoDetail(html) {
   const views = clean($('.videotext div:last-child, .views').text().replace(/[^\d.KM]/g, '')) || null;
   const timeAgo = clean($('.videotext div:first-child').text()) || null;
 
-  // Related episodes — same series or sidebar
+  // Discovery episodes — from #dt-episodes-discovery carousel
   const related = [];
-  $('article.item.se.episodes, article.item.tvshows').each((_, el) => {
-    const isEp = $(el).hasClass('episodes');
-    const c = isEp ? parseEpisodeCard($, el) : parseSeriesCard($, el);
-    if (c.title && c.url !== absUrl($('link[rel="canonical"]').attr('href'))) {
-      related.push({ ...c, type: isEp ? 'episode' : 'series' });
+  const canonicalUrl = absUrl($('link[rel="canonical"]').attr('href'));
+
+  $('#dt-episodes-discovery article.item.se.episodes').each((_, el) => {
+    const c = parseEpisodeCard($, el);
+    if (c.title && c.url && c.url !== canonicalUrl) {
+      related.push({ ...c, type: 'episode' });
     }
   });
 
-  const canonicalUrl = absUrl($('link[rel="canonical"]').attr('href'));
+  // Fallback to all episode cards if discovery section is empty
+  if (!related.length) {
+    $('article.item.se.episodes').each((_, el) => {
+      const c = parseEpisodeCard($, el);
+      if (c.title && c.url && c.url !== canonicalUrl) {
+        related.push({ ...c, type: 'episode' });
+      }
+    });
+  }
 
   return {
     title,
