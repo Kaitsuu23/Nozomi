@@ -27,14 +27,21 @@ interface Props {
   seekStep?: number;
 }
 
+const PROXY_HOSTS = new Set(['hstorage.xyz', 'userfiles.net']);
+
 function proxyUrl(src: string): string {
+  // Upgrade HTTP to HTTPS first
+  const normalized = src.replace(/^http:\/\//i, 'https://');
   try {
-    const u = new URL(src);
-    if (u.hostname === 'hstorage.xyz') {
-      return `/api/stream?src=${encodeURIComponent(src)}`;
+    const u = new URL(normalized);
+    const hostname = u.hostname;
+    const needsProxy = PROXY_HOSTS.has(hostname) ||
+      [...PROXY_HOSTS].some(h => hostname.endsWith('.' + h));
+    if (needsProxy) {
+      return `/api/stream?src=${encodeURIComponent(normalized)}`;
     }
   } catch { /* not a URL */ }
-  return src;
+  return normalized;
 }
 
 function toVidstackSrc(source: PlayerSource): PlayerSrc {
