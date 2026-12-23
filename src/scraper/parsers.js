@@ -624,7 +624,10 @@ function parsePlayerPage(html) {
     } catch (_) {}
   });
 
-  return sources;
+  // If there are quality-labelled sources (1080p, 720p, etc),
+  // drop the generic "Auto" entry — it's usually the same file or broken
+  const hasQuality = sources.some(s => s.label !== 'Auto');
+  return hasQuality ? sources.filter(s => s.label !== 'Auto') : sources;
 }
 
 module.exports = {
